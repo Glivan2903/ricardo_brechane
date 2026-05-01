@@ -4,8 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Coast 27 · Porto Belo SC · Acesso exclusivo antecipado. Descubra a janela de oportunidade única para investidores de alto ticket.">
+
+    <!-- ── OPEN GRAPH / SOCIAL ── -->
+    <meta property="og:title" content="COAST 27 · A Janela da Vantagem">
+    <meta property="og:description" content="Entrar hoje significa pagar até 20% menos. Acesso exclusivo ao pré-lançamento com Ricardo Brechane.">
+    <meta property="og:image" content="hero_luxury.webp">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+
     <title>COAST 27 · PORTO BELO</title>
-    
+
+    <!-- ── PRECONNECT (elimina latência DNS/TLS) ── -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
+    <!-- ── PRELOAD hero image (melhora LCP) ── -->
+    <link rel="preload" as="image" href="hero_luxury.webp" type="image/webp">
+
+    <!-- ── FONTS com font-display: swap (não bloqueia render) ── -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap"></noscript>
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,7 +34,11 @@
     <!-- ── IMMERSIVE HERO ── -->
     <header class="hero fullscreen-section">
         <div class="hero-media">
-            <img src="hero_luxury.png" alt="Coast 27 Architecture View">
+            <picture>
+                <source srcset="hero_luxury_mobile.webp" media="(max-width: 768px)" type="image/webp">
+                <source srcset="hero_luxury.webp" type="image/webp">
+                <img src="hero_luxury.png" alt="Coast 27 Architecture View" fetchpriority="high">
+            </picture>
         </div>
         <div class="container" style="z-index: 2;">
             <p class="text-uppercase reveal" style="margin-bottom: 2rem;">Acesso Antecipado Exclusivo · Porto Belo SC</p>
@@ -43,7 +68,10 @@
                     </p>
                 </div>
                 <div class="mask-reveal reveal" style="height: 600px;">
-                    <img src="hero_luxury.png" alt="Opportunity Detail" style="filter: grayscale(0.5) brightness(0.8);">
+                    <picture>
+                        <source srcset="hero_luxury.webp" type="image/webp">
+                        <img src="hero_luxury.png" alt="Opportunity Detail" style="filter: grayscale(0.5) brightness(0.8);" loading="lazy">
+                    </picture>
                 </div>
             </div>
         </div>
@@ -98,16 +126,16 @@
                     <p style="margin-top: 2rem; color: var(--text-muted);">
                         Com 12 anos de mercado e 6 grandes empreendimentos entregues, a Real Sul consolidou-se como referência em Porto Belo. O Infinity View, último projeto da casa, saltou de <strong class="text-gold">R$ 800k para R$ 1,95M</strong> antes mesmo da entrega.
                     </p>
-                    <div style="margin-top: 3rem; display: flex; flex-direction: column; gap: 1.5rem;">
-                        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--text-dim); padding-bottom: 0.5rem;">
+                    <div class="project-list">
+                        <div class="project-row">
                             <span class="text-uppercase">Infinity View Residence</span>
                             <span class="text-gold">Em Obra (Entrega 2026)</span>
                         </div>
-                        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--text-dim); padding-bottom: 0.5rem;">
-                            <span class="text-uppercase">Mar de Creta & Coral</span>
-                            <span style="opacity: 0.5;">Entregues</span>
+                        <div class="project-row">
+                            <span class="text-uppercase">Mar de Creta &amp; Coral</span>
+                            <span class="text-dim">Entregues</span>
                         </div>
-                        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--text-dim); padding-bottom: 0.5rem;">
+                        <div class="project-row">
                             <span class="text-uppercase">Paradise Tower</span>
                             <span class="text-gold">Em Obra</span>
                         </div>
@@ -127,9 +155,12 @@
     <!-- ── THE CONSULTANT: RICARDO BRECHANE ── -->
     <section class="section" style="background-color: var(--bg-alt);">
         <div class="container">
-            <div style="display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 6rem; align-items: center;">
-                <div class="mask-reveal reveal" style="border-radius: 50%; aspect-ratio: 1/1; max-width: 400px; margin: 0 auto;">
-                    <img src="hero_luxury.png" alt="Ricardo Brechane" style="filter: grayscale(1);">
+            <div class="consultant-grid">
+                <div class="mask-reveal reveal consultant-photo">
+                    <picture>
+                        <source srcset="hero_luxury.webp" type="image/webp">
+                        <img src="hero_luxury.png" alt="Ricardo Brechane" style="filter: grayscale(1);" loading="lazy">
+                    </picture>
                 </div>
                 <div class="reveal">
                     <span class="text-uppercase text-gold">O Especialista</span>
@@ -137,7 +168,7 @@
                     <p style="margin-top: 2rem; color: var(--text-muted);">
                         Ricardo não é apenas um consultor; ele estrutura decisões de patrimônio. Com mais de <strong class="text-gold">R$ 30 milhões</strong> negociados com a Real Sul nos últimos 90 dias, ele detém a exclusividade desta janela de 60 dias.
                     </p>
-                    <blockquote style="margin-top: 3rem; font-family: var(--serif); font-size: 1.8rem; font-style: italic; border-left: 2px solid var(--gold); padding-left: 2rem; color: var(--gold-light);">
+                    <blockquote class="consultant-quote">
                         "Se o imóvel já está no mercado, ele já está caro. A rentabilidade real mora no acesso antes da precificação."
                     </blockquote>
                 </div>
@@ -156,21 +187,21 @@
                 <div class="choice-item">
                     <span class="text-uppercase" style="opacity: 0.6;">Caminho Comum</span>
                     <h3 class="heading-md" style="margin: 2rem 0;">Lançamento Oficial</h3>
-                    <ul style="list-style: none; color: var(--text-muted);">
-                        <li style="margin-bottom: 1rem;">✗ Preço de mercado: R$ 13.500/m²</li>
-                        <li style="margin-bottom: 1rem;">✗ Escolha do que restou no estoque</li>
-                        <li style="margin-bottom: 1rem;">✗ Fluxo de pagamento mais curto</li>
-                        <li style="margin-bottom: 1rem;">✗ Entrada após a valorização inicial</li>
+                    <ul class="choice-list muted">
+                        <li>✗ Preço de mercado: R$ 13.500/m²</li>
+                        <li>✗ Escolha do que restou no estoque</li>
+                        <li>✗ Fluxo de pagamento mais curto</li>
+                        <li>✗ Entrada após a valorização inicial</li>
                     </ul>
                 </div>
                 <div class="choice-item premium">
                     <span class="text-uppercase" style="opacity: 0.8;">Vantagem Estratégica</span>
                     <h3 class="heading-md" style="margin: 2rem 0;">Pré-Lançamento</h3>
-                    <ul style="list-style: none;">
-                        <li style="margin-bottom: 1rem;">✓ Preço de custo: R$ 11.000/m²</li>
-                        <li style="margin-bottom: 1rem;">✓ Prioridade total na escolha da unidade</li>
-                        <li style="margin-bottom: 1rem;">✓ Fluxo estendido em até 144 meses</li>
-                        <li style="margin-bottom: 1rem;">✓ Ganho imediato de 20% na abertura</li>
+                    <ul class="choice-list">
+                        <li>✓ Preço de custo: R$ 11.000/m²</li>
+                        <li>✓ Prioridade total na escolha da unidade</li>
+                        <li>✓ Fluxo estendido em até 144 meses</li>
+                        <li>✓ Ganho imediato de 20% na abertura</li>
                     </ul>
                 </div>
             </div>
@@ -182,7 +213,10 @@
         <div class="container">
             <div class="property-grid">
                 <div class="mask-reveal reveal">
-                    <img src="hero_luxury.png" alt="Porto Belo" style="filter: brightness(0.6);">
+                    <picture>
+                        <source srcset="hero_luxury.webp" type="image/webp">
+                        <img src="hero_luxury.png" alt="Porto Belo" style="filter: brightness(0.6);" loading="lazy">
+                    </picture>
                 </div>
                 <div class="reveal">
                     <span class="text-uppercase text-gold">Localização</span>
@@ -190,14 +224,14 @@
                     <p style="margin-top: 3rem; color: var(--text-muted);">
                         Quando nomes globais como Rafael Nadal e Neymar Jr. escolhem Porto Belo, não é aposta. É leitura de mercado. Investimentos em infraestrutura como o Píer Oporto e o alargamento da orla são os gatilhos que dispararam a valorização em Balneário Camboriú. Porto Belo vive esse momento agora.
                     </p>
-                    <div style="margin-top: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div class="location-stats">
                         <div>
-                            <span class="text-gold" style="font-size: 1.5rem; font-weight: 700;">R$ 3,8bi</span>
-                            <p style="font-size: 0.7rem; text-transform: uppercase;">VGV Previsto 2025</p>
+                            <span class="text-gold location-stat-val">R$ 3,8bi</span>
+                            <p class="location-stat-label">VGV Previsto 2025</p>
                         </div>
                         <div>
-                            <span class="text-gold" style="font-size: 1.5rem; font-weight: 700;">+132%</span>
-                            <p style="font-size: 0.7rem; text-transform: uppercase;">Valorização M² (22-23)</p>
+                            <span class="text-gold location-stat-val">+132%</span>
+                            <p class="location-stat-label">Valorização M² (22-23)</p>
                         </div>
                     </div>
                 </div>
@@ -208,49 +242,56 @@
     <!-- ── FORM SECTION ── -->
     <section class="section" id="form">
         <div class="container">
-            <div style="max-width: 1000px; margin: 0 auto;" class="glass-panel reveal">
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
-                    <div>
+            <div class="form-wrapper glass-panel reveal">
+                <div class="form-grid">
+                    <div class="form-info">
                         <h2 class="heading-lg" style="margin-bottom: 2rem;">Solicite Seu <span class="text-gold">Acesso</span></h2>
                         <p style="color: var(--text-muted);">
                             Cadastre-se para receber o link do grupo exclusivo e as condições antecipadas negociadas por Ricardo Brechane.
                         </p>
-                        <div style="margin-top: 3rem; display: flex; align-items: center; gap: 1rem;">
-                            <div style="width: 40px; height: 40px; background: var(--gold); border-radius: 50%;"></div>
+                        <div class="consultant-badge">
+                            <div class="consultant-avatar"></div>
                             <div>
-                                <p style="font-size: 0.8rem; font-weight: 700;">Ricardo Brechane</p>
-                                <p style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Consultor de Investimentos</p>
+                                <p class="consultant-name">Ricardo Brechane</p>
+                                <p class="consultant-role">Consultor de Investimentos</p>
                             </div>
                         </div>
                     </div>
-                    <form id="leadForm">
-                        <div style="margin-bottom: 1.5rem;">
-                            <input type="text" placeholder="Nome" style="width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--text-dim); padding: 1rem 0; color: white; outline: none;" required>
+                    <form id="leadForm" novalidate>
+                        <div class="form-field">
+                            <input type="text" id="inputName" placeholder="Nome" autocomplete="name" required>
                         </div>
-                        <div style="margin-bottom: 1.5rem;">
-                            <input type="tel" placeholder="WhatsApp" style="width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--text-dim); padding: 1rem 0; color: white; outline: none;" required>
+                        <div class="form-field">
+                            <input type="tel" id="inputPhone" placeholder="WhatsApp" autocomplete="tel" required>
                         </div>
-                        <div style="margin-bottom: 3rem;">
-                            <input type="email" placeholder="E-mail" style="width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--text-dim); padding: 1rem 0; color: white; outline: none;">
+                        <div class="form-field">
+                            <input type="email" id="inputEmail" placeholder="E-mail (opcional)" autocomplete="email">
                         </div>
-                        <button type="submit" class="btn-premium" style="width: 100%;">Garantir Unidade</button>
+                        <button type="submit" class="btn-premium btn-full" id="submitBtn">
+                            <span class="btn-label">Garantir Unidade</span>
+                            <span class="btn-loading" hidden>Enviando...</span>
+                        </button>
+                        <div class="form-success" id="formSuccess" hidden>
+                            <span class="form-success-icon">✓</span>
+                            <p>Solicitação enviada! Redirecionando para o WhatsApp...</p>
+                        </div>
                     </form>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer style="padding: 6rem 0; border-top: 1px solid var(--text-dim); text-align: center; opacity: 0.5;">
+    <footer class="site-footer">
         <div class="container">
-            <p style="font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;">
+            <p class="footer-text">
                 COAST 27 · REAL SUL CONSTRUTORA · PORTO BELO SC · 2026
             </p>
         </div>
     </footer>
 
-    <!-- Scripts -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script src="script.js"></script>
+    <!-- ── SCRIPTS com defer (não bloqueia render) ── -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+    <script src="script.js" defer></script>
 </body>
 </html>

@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap');
+/* font-display: swap é definido via parâmetro na URL da font (display=swap) */
+/* O @import foi removido do CSS — as fontes são carregadas via <link> no HTML com media=print trick */
 
 :root {
     --bg: #020202;
@@ -10,11 +11,11 @@
     --text-muted: rgba(248, 248, 248, 0.6);
     --text-dim: rgba(248, 248, 248, 0.3);
     --accent: #D4AF37;
-    
-    --serif: 'Cormorant Garamond', serif;
-    --heading: 'Playfair Display', serif;
-    --sans: 'Montserrat', sans-serif;
-    
+
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --heading: 'Playfair Display', Georgia, serif;
+    --sans: 'Montserrat', system-ui, sans-serif;
+
     --padding-x: clamp(1.5rem, 10vw, 10rem);
     --section-gap: clamp(6rem, 15vw, 12rem);
 }
@@ -32,6 +33,7 @@ body {
     line-height: 1.6;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
 }
 
 /* Noise Texture Overlay */
@@ -46,6 +48,7 @@ body::before {
     opacity: 0.05;
     pointer-events: none;
     z-index: 9999;
+    will-change: auto;
 }
 
 /* ── TYPOGRAPHY ── */
@@ -57,7 +60,10 @@ h1, h2, h3 {
 
 .text-serif { font-family: var(--serif); font-style: italic; }
 .text-gold { color: var(--gold); }
+.text-dim { opacity: 0.5; }
 .text-uppercase { text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.8rem; }
+.heading-lg { font-family: var(--heading); font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 700; }
+.heading-md { font-family: var(--heading); font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; }
 
 /* ── LAYOUT ── */
 
@@ -97,12 +103,14 @@ h1, h2, h3 {
     z-index: -1;
 }
 
+.hero-media picture,
 .hero-media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     opacity: 0.5;
     transform: scale(1.1);
+    display: block;
 }
 
 .hero-media::after {
@@ -139,36 +147,30 @@ h1, h2, h3 {
 .glass-panel {
     background: rgba(255, 255, 255, 0.02);
     backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.05);
     padding: 3rem;
     border-radius: 4px;
 }
 
-.gold-link {
-    color: var(--gold);
-    text-decoration: none;
-    border-bottom: 1px solid var(--gold);
-    padding-bottom: 2px;
-    transition: opacity 0.3s;
-}
-
-.gold-link:hover { opacity: 0.7; }
-
 /* ── BUTTONS ── */
 
 .btn-premium {
+    display: inline-block;
     padding: 1.5rem 4rem;
     background: transparent;
     border: 1px solid var(--gold);
     color: var(--gold);
     font-family: var(--sans);
+    font-size: 0.85rem;
     text-transform: uppercase;
     letter-spacing: 0.3em;
     font-weight: 600;
     cursor: pointer;
     position: relative;
     overflow: hidden;
-    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+    transition: background 0.5s cubic-bezier(0.19, 1, 0.22, 1),
+                color 0.5s cubic-bezier(0.19, 1, 0.22, 1);
     text-decoration: none;
 }
 
@@ -177,11 +179,13 @@ h1, h2, h3 {
     color: var(--bg);
 }
 
+.btn-full { width: 100%; text-align: center; }
+
 /* ── GRID LAYOUTS ── */
 
 .stats-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 4rem;
 }
 
@@ -205,17 +209,72 @@ h1, h2, h3 {
     align-items: center;
 }
 
-/* ── MASK REVEAL ── */
+/* ── CONSULTANT SECTION ── */
 
-.mask-reveal {
-    position: relative;
-    overflow: hidden;
+.consultant-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 6rem;
+    align-items: center;
 }
 
-.mask-reveal img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+.consultant-photo {
+    border-radius: 50%;
+    aspect-ratio: 1/1;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.consultant-quote {
+    margin-top: 3rem;
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-style: italic;
+    border-left: 2px solid var(--gold);
+    padding-left: 2rem;
+    color: var(--gold-light);
+    line-height: 1.4;
+}
+
+/* ── PROJECT LIST ── */
+
+.project-list {
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.project-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--text-dim);
+    padding-bottom: 0.5rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* ── LOCATION STATS ── */
+
+.location-stats {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.location-stat-val {
+    font-size: 1.5rem;
+    font-weight: 700;
+    display: block;
+}
+
+.location-stat-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 0.3rem;
 }
 
 /* ── COMPARISON ── */
@@ -239,6 +298,150 @@ h1, h2, h3 {
     color: var(--bg);
 }
 
+.choice-list {
+    list-style: none;
+    margin-top: 0;
+}
+
+.choice-list li {
+    margin-bottom: 1rem;
+}
+
+.choice-list.muted li {
+    color: var(--text-muted);
+}
+
+/* ── MASK REVEAL ── */
+
+.mask-reveal {
+    position: relative;
+    overflow: hidden;
+}
+
+.mask-reveal picture,
+.mask-reveal img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ── FORM SECTION ── */
+
+.form-wrapper {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.form-info h2 { margin-bottom: 2rem; }
+
+.form-field {
+    margin-bottom: 1.5rem;
+}
+
+.form-field:last-of-type {
+    margin-bottom: 3rem;
+}
+
+.form-field input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--text-dim);
+    padding: 1rem 0;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.form-field input:focus {
+    border-bottom-color: var(--gold);
+}
+
+.form-field input::placeholder {
+    color: var(--text-muted);
+}
+
+/* Consultant badge in form */
+.consultant-badge {
+    margin-top: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.consultant-avatar {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    background: var(--gold);
+    border-radius: 50%;
+}
+
+.consultant-name {
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.consultant-role {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Form success feedback */
+.form-success {
+    margin-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--gold);
+    font-size: 0.9rem;
+    animation: fadeInUp 0.4s ease;
+}
+
+.form-success-icon {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.8rem;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── FOOTER ── */
+
+.site-footer {
+    padding: 6rem 0;
+    border-top: 1px solid var(--text-dim);
+    text-align: center;
+    opacity: 0.5;
+}
+
+.footer-text {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
 /* ── MOBILE ── */
 
 @media (max-width: 968px) {
@@ -247,8 +450,8 @@ h1, h2, h3 {
         --section-gap: 5rem;
     }
 
-    .hero-title { 
-        font-size: 3.5rem; 
+    .hero-title {
+        font-size: 3.5rem;
         line-height: 1;
     }
 
@@ -261,10 +464,29 @@ h1, h2, h3 {
         font-size: 1.8rem;
     }
 
-    .property-grid {
-        grid-template-columns: 1fr !important;
+    /* All 2-col grids collapse */
+    .property-grid,
+    .consultant-grid,
+    .form-grid {
+        grid-template-columns: 1fr;
         gap: 3rem;
+    }
+
+    .consultant-grid {
         text-align: center;
+    }
+
+    .consultant-photo {
+        max-width: 260px;
+    }
+
+    .consultant-quote {
+        font-size: 1.3rem;
+        text-align: left;
+    }
+
+    .consultant-badge {
+        justify-content: center;
     }
 
     .stats-grid {
@@ -275,7 +497,7 @@ h1, h2, h3 {
     .choice-box {
         grid-template-columns: 1fr;
     }
-    
+
     .choice-item:first-child {
         border-right: none;
         border-bottom: 1px solid var(--text-dim);
@@ -286,14 +508,7 @@ h1, h2, h3 {
     }
 
     .glass-panel {
-        padding: 2rem 1.5rem;
-    }
-
-    /* Fix Ricardo section alignment */
-    .section .container > div[style*="grid-template-columns"] {
-        grid-template-columns: 1fr !important;
-        gap: 2rem !important;
-        text-align: center;
+        padding: 2rem 1.2rem;
     }
 
     .mask-reveal {
@@ -303,49 +518,43 @@ h1, h2, h3 {
     }
 
     .btn-premium {
-        padding: 1.2rem 2.5rem;
+        padding: 1.2rem 2rem;
         width: 100%;
         display: block;
+        text-align: center;
+        font-size: 0.75rem;
     }
 
-    /* Fix project list stacking */
-    div[style*="display: flex; justify-content: space-between"] {
+    .project-row {
         flex-direction: column;
         align-items: flex-start;
-        gap: 0.5rem;
-        text-align: left;
+        gap: 0.3rem;
     }
 
-    /* ── FORM SECTION MOBILE ── */
-    #form .glass-panel > div[style*="grid-template-columns"] {
-        grid-template-columns: 1fr !important;
-        gap: 2.5rem !important;
+    .location-stats {
+        grid-template-columns: 1fr 1fr;
     }
 
-    #form .glass-panel {
-        padding: 2rem 1.2rem;
+    /* Form mobile */
+    .form-grid {
+        gap: 2.5rem;
     }
 
-    #form h2.heading-lg {
+    .heading-lg {
         font-size: clamp(1.6rem, 7vw, 2.2rem);
-        margin-bottom: 1rem;
     }
 
-    #form form input {
+    .form-field input {
         font-size: 1rem;
         padding: 0.9rem 0;
     }
-
-    #form form button {
-        padding: 1.2rem;
-        font-size: 0.8rem;
-        letter-spacing: 0.2em;
-    }
-
-    #form div[style*="align-items: center; gap: 1rem"] {
-        justify-content: center;
-    }
 }
 
-/* GSAP Helper classes */
+/* ── GSAP Helper classes ── */
 .reveal { opacity: 0; transform: translateY(30px); }
+
+/* ── PERFORMANCE: GPU-accelerated transforms only ── */
+.hero-media img,
+.mask-reveal img {
+    will-change: transform;
+}
