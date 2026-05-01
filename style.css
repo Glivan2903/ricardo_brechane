@@ -1,0 +1,351 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap');
+
+:root {
+    --bg: #020202;
+    --bg-alt: #080808;
+    --gold: #D4AF37;
+    --gold-light: #F1D592;
+    --gold-dark: #A67C00;
+    --text: #F8F8F8;
+    --text-muted: rgba(248, 248, 248, 0.6);
+    --text-dim: rgba(248, 248, 248, 0.3);
+    --accent: #D4AF37;
+    
+    --serif: 'Cormorant Garamond', serif;
+    --heading: 'Playfair Display', serif;
+    --sans: 'Montserrat', sans-serif;
+    
+    --padding-x: clamp(1.5rem, 10vw, 10rem);
+    --section-gap: clamp(6rem, 15vw, 12rem);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Noise Texture Overlay */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* ── TYPOGRAPHY ── */
+
+h1, h2, h3 {
+    font-family: var(--heading);
+    font-weight: 700;
+}
+
+.text-serif { font-family: var(--serif); font-style: italic; }
+.text-gold { color: var(--gold); }
+.text-uppercase { text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.8rem; }
+
+/* ── LAYOUT ── */
+
+.container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 var(--padding-x);
+}
+
+.section {
+    padding: var(--section-gap) 0;
+    position: relative;
+}
+
+.fullscreen-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* ── HERO ── */
+
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+.hero-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.5;
+    transform: scale(1.1);
+}
+
+.hero-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, transparent 0%, var(--bg) 90%);
+}
+
+.hero-title {
+    font-size: clamp(3rem, 10vw, 7rem);
+    line-height: 0.9;
+    margin-bottom: 2rem;
+}
+
+.hero-subtitle {
+    font-family: var(--serif);
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    max-width: 800px;
+    margin: 0 auto 3rem;
+    color: var(--text-muted);
+}
+
+/* ── PREMIUM ELEMENTS ── */
+
+.editorial-text {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1.2;
+    font-weight: 400;
+    max-width: 1100px;
+}
+
+.glass-panel {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 3rem;
+    border-radius: 4px;
+}
+
+.gold-link {
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 2px;
+    transition: opacity 0.3s;
+}
+
+.gold-link:hover { opacity: 0.7; }
+
+/* ── BUTTONS ── */
+
+.btn-premium {
+    padding: 1.5rem 4rem;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: var(--sans);
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+    text-decoration: none;
+}
+
+.btn-premium:hover {
+    background: var(--gold);
+    color: var(--bg);
+}
+
+/* ── GRID LAYOUTS ── */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 4rem;
+}
+
+.stat-item {
+    border-top: 1px solid var(--text-dim);
+    padding-top: 2rem;
+}
+
+.stat-val {
+    font-size: 4rem;
+    font-family: var(--heading);
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 1rem;
+}
+
+.property-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10vw;
+    align-items: center;
+}
+
+/* ── MASK REVEAL ── */
+
+.mask-reveal {
+    position: relative;
+    overflow: hidden;
+}
+
+.mask-reveal img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ── COMPARISON ── */
+
+.choice-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--text-dim);
+}
+
+.choice-item {
+    padding: 4rem;
+}
+
+.choice-item:first-child {
+    border-right: 1px solid var(--text-dim);
+}
+
+.choice-item.premium {
+    background: var(--gold);
+    color: var(--bg);
+}
+
+/* ── MOBILE ── */
+
+@media (max-width: 968px) {
+    :root {
+        --padding-x: 1.5rem;
+        --section-gap: 5rem;
+    }
+
+    .hero-title { 
+        font-size: 3.5rem; 
+        line-height: 1;
+    }
+
+    .hero-subtitle {
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+    }
+
+    .editorial-text {
+        font-size: 1.8rem;
+    }
+
+    .property-grid {
+        grid-template-columns: 1fr !important;
+        gap: 3rem;
+        text-align: center;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .choice-box {
+        grid-template-columns: 1fr;
+    }
+    
+    .choice-item:first-child {
+        border-right: none;
+        border-bottom: 1px solid var(--text-dim);
+    }
+
+    .choice-item {
+        padding: 2.5rem 1.5rem;
+    }
+
+    .glass-panel {
+        padding: 2rem 1.5rem;
+    }
+
+    /* Fix Ricardo section alignment */
+    .section .container > div[style*="grid-template-columns"] {
+        grid-template-columns: 1fr !important;
+        gap: 2rem !important;
+        text-align: center;
+    }
+
+    .mask-reveal {
+        margin: 0 auto;
+        height: auto !important;
+        max-width: 100%;
+    }
+
+    .btn-premium {
+        padding: 1.2rem 2.5rem;
+        width: 100%;
+        display: block;
+    }
+
+    /* Fix project list stacking */
+    div[style*="display: flex; justify-content: space-between"] {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+        text-align: left;
+    }
+
+    /* ── FORM SECTION MOBILE ── */
+    #form .glass-panel > div[style*="grid-template-columns"] {
+        grid-template-columns: 1fr !important;
+        gap: 2.5rem !important;
+    }
+
+    #form .glass-panel {
+        padding: 2rem 1.2rem;
+    }
+
+    #form h2.heading-lg {
+        font-size: clamp(1.6rem, 7vw, 2.2rem);
+        margin-bottom: 1rem;
+    }
+
+    #form form input {
+        font-size: 1rem;
+        padding: 0.9rem 0;
+    }
+
+    #form form button {
+        padding: 1.2rem;
+        font-size: 0.8rem;
+        letter-spacing: 0.2em;
+    }
+
+    #form div[style*="align-items: center; gap: 1rem"] {
+        justify-content: center;
+    }
+}
+
+/* GSAP Helper classes */
+.reveal { opacity: 0; transform: translateY(30px); }
